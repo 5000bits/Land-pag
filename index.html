@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidroSP - Vidraçaria e Orçamentos Imediatos em São Paulo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-icons/6.4.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vidro-blue': '#2563eb', // Um azul mais vibrante para contraste
+                        'vidro-dark': '#111827',
+                        'whatsapp-green': '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-overlay { background: rgba(17, 24, 39, 0.7); } /* Escurece a imagem para o texto branco aparecer */
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        #exit-popup { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+    <header class="fixed w-full z-50 bg-vidro-dark text-white py-4 px-6 flex justify-between items-center shadow-lg">
+        <div class="text-3xl font-extrabold tracking-tighter">Vidro<span class="text-vidro-blue">SP</span></div>
+        <nav class="hidden md:flex gap-8 text-sm font-semibold">
+            <a href="#servicos" class="hover:text-vidro-blue transition">Serviços</a>
+            <a href="#galeria" class="hover:text-vidro-blue transition">Galeria</a>
+            <a href="#orcamento" class="hover:text-vidro-blue transition">Orçamento</a>
+            <a href="#faq" class="hover:text-vidro-blue transition">FAQ</a>
+        </nav>
+        <a href="https://wa.me/5511999999999" target="_blank" class="bg-whatsapp-green hover:bg-green-600 px-5 py-2 rounded-xl flex items-center gap-2 font-bold transition text-sm shadow-md">
+            <i class="fab fa-whatsapp text-lg"></i> WhatsApp
+        </a>
+    </header>
+
+    <section class="relative h-screen flex items-center justify-center text-center pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1596707335964-6c3d9803a6ff?q=80&w=1920&auto=format&fit=crop" class="w-full h-full object-cover" alt="Fachada moderna da VidroSP com grandes painéis de vidro e estrutura metálica">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl px-6 text-white">
+            <span class="bg-green-900/60 text-green-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase mb-5 inline-block border border-green-500/30">● Agenda limitada essa semana - Garanta sua vaga!</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-7 leading-tight tracking-tighter">Sua Vidraçaria com Orçamento <span class="text-vidro-blue">Imediato</span></h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-12 max-w-2xl mx-auto leading-relaxed">Atendimento ultra rápido, orçamento em minutos e instalação profissional com garantia em toda São Paulo.</p>
+            <div class="flex flex-col md:flex-row gap-5 justify-center">
+                <a href="https://wa.me/5511999999999" target="_blank" class="bg-whatsapp-green hover:bg-green-600 text-white px-10 py-5 rounded-2xl font-extrabold text-xl flex items-center justify-center gap-3 transition-all transform hover:scale-105 shadow-xl">
+                    <i class="fab fa-whatsapp text-2xl"></i> Peça seu orçamento agora
+                </a>
+                <a href="#orcamento" class="bg-white/10 hover:bg-white/20 backdrop-blur px-10 py-5 rounded-2xl font-bold text-xl border border-white/30 transition shadow-lg">
+                    Preencher formulário
+                </a>
+            </div>
+            <p class="mt-8 text-sm text-gray-300 font-medium">+ de 100 clientes satisfeitos em São Paulo</p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-vidro-dark text-gray-100">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-5 gap-10 text-center">
+            <div class="flex flex-col items-center gap-4 p-5 rounded-xl bg-gray-800/50 border border-gray-700/50">
+                <div class="w-16 h-16 bg-vidro-blue/20 rounded-full flex items-center justify-center text-vidro-blue text-2xl"><i class="fas fa-bolt"></i></div>
+                <p class="text-base font-bold">Atendimento Rápido</p>
+                <p class="text-xs text-gray-400">Respostas em até 5 minutos</p>
+            </div>
+            <div class="flex flex-col items-center gap-4 p-5 rounded-xl bg-gray-800/50 border border-gray-700/50">
+                <div class="w-16 h-16 bg-vidro-blue/20 rounded-full flex items-center justify-center text-vidro-blue text-2xl"><i class="fas fa-file-contract"></i></div>
+                <p class="text-base font-bold">Orçamento Sem Compromisso</p>
+                <p class="text-xs text-gray-400">Transparência total no preço</p>
+            </div>
+            <div class="flex flex-col items-center gap-4 p-5 rounded-xl bg-gray-800/50 border border-gray-700/50">
+                <div class="w-16 h-16 bg-vidro-blue/20 rounded-full flex items-center justify-center text-vidro-blue text-2xl"><i class="fas fa-ruler-combined"></i></div>
+                <p class="text-base font-bold">Vidros sob Medida</p>
+                <p class="text-xs text-gray-400">Corte e acabamento perfeitos</p>
+            </div>
+            <div class="flex flex-col items-center gap-4 p-5 rounded-xl bg-gray-800/50 border border-gray-700/50">
+                <div class="w-16 h-16 bg-vidro-blue/20 rounded-full flex items-center justify-center text-vidro-blue text-2xl"><i class="fas fa-hard-hat"></i></div>
+                <p class="text-base font-bold">Instalação Profissional</p>
+                <p class="text-xs text-gray-400">Equipe técnica qualificada</p>
+            </div>
+            <div class="flex flex-col items-center gap-4 p-5 rounded-xl bg-gray-800/50 border border-gray-700/50">
+                <div class="w-16 h-16 bg-vidro-blue/20 rounded-full flex items-center justify-center text-vidro-blue text-2xl"><i class="fas fa-shield-alt"></i></div>
+                <p class="text-base font-bold">Garantia no Serviço</p>
+                <p class="text-xs text-gray-400">Tranquilidade para você</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-28 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <span class="text-vidro-blue font-extrabold tracking-widest text-sm uppercase">Nossos Serviços</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-3 tracking-tight text-gray-950">Soluções completas em vidros e espelhos</h2>
+                <p class="mt-5 text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">Da elegância do box à segurança dos temperados, temos o projeto ideal para seu espaço.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-gray-50 p-10 rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-50 text-vidro-blue rounded-2xl flex items-center justify-center mb-8 group-hover:bg-vidro-blue group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-shower text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-950">Box para Banheiro</h3>
+                    <p class="text-gray-600 text-base leading-relaxed">Box articulado, de correr ou de canto, em vidro temperado com diversas opções de acabamento para seu conforto.</p>
+                </div>
+                <div class="bg-gray-50 p-10 rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-50 text-vidro-blue rounded-2xl flex items-center justify-center mb-8 group-hover:bg-vidro-blue group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-shield-virus text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-950">Temperados e Laminados</h3>
+                    <p class="text-gray-600 text-base leading-relaxed">Segurança máxima para portas, janelas, divisórias e fachadas com certificação INMETRO e projetos sob medida.</p>
+                </div>
+                <div class="bg-gray-50 p-10 rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-50 text-vidro-blue rounded-2xl flex items-center justify-center mb-8 group-hover:bg-vidro-blue group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-expand text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-950">Espelhos Decorativos</h3>
+                    <p class="text-gray-600 text-base leading-relaxed">Transforme ambientes com espelhos bisotados, facetados ou com molduras personalizadas para salas, banheiros e closets.</p>
+                </div>
+            </div>
+            <div class="mt-16 text-center">
+                <a href="https://wa.me/5511999999999" target="_blank" class="bg-whatsapp-green hover:bg-green-600 text-white px-10 py-5 rounded-2xl font-extrabold text-lg inline-flex items-center gap-3 hover:bg-green-600 transition shadow-lg">
+                    <i class="fab fa-whatsapp"></i> Converse agora no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="orcamento" class="py-28 bg-gray-50 border-t border-gray-100 px-6">
+        <div class="max-w-2xl mx-auto bg-white p-12 rounded-3xl shadow-xl border border-gray-100">
+            <div class="text-center mb-12">
+                <span class="text-vidro-blue font-extrabold uppercase text-sm tracking-widest">Orçamento Grátis</span>
+                <h2 class="text-4xl font-extrabold mt-3 tracking-tight text-gray-950">Diga o que você precisa</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-md mx-auto leading-relaxed">Preencha os campos abaixo e entraremos em contato o mais rápido possível.</p>
+            </div>
+            <form class="space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2.5 text-gray-950">Nome Completo</label>
+                    <input type="text" placeholder="Seu nome" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:border-vidro-blue focus:ring-2 focus:ring-blue-100 outline-none transition text-base">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2.5 text-gray-950">WhatsApp</label>
+                    <input type="text" placeholder="(11) 99999-9999" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:border-vidro-blue focus:ring-2 focus:ring-blue-100 outline-none transition text-base">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2.5 text-gray-950">Tipo de serviço</label>
+                    <select class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:border-vidro-blue focus:ring-2 focus:ring-blue-100 outline-none transition text-base appearance-none bg-white">
+                        <option>Selecione...</option>
+                        <option>Box para Banheiro</option>
+                        <option>Espelhos Decorativos</option>
+                        <option>Fechamento de Sacada</option>
+                        <option>Portas/Janelas de Vidro</option>
+                    </get_select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2.5 text-gray-950">Mensagem (opcional)</label>
+                    <textarea rows="5" placeholder="Descreva brevemente o que precisa..." class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:border-vidro-blue focus:ring-2 focus:ring-blue-100 outline-none transition text-base"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-vidro-blue text-white py-5 rounded-xl font-bold text-xl hover:bg-blue-700 transition flex items-center justify-center gap-3 shadow-lg transform hover:scale-105">
+                    <i class="fas fa-paper-plane text-xl"></i> Enviar pedido de orçamento
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-8 right-8 bg-whatsapp-green w-18 h-18 rounded-full flex items-center justify-center text-white text-4xl shadow-2xl hover:scale-110 transition-transform z-50">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="exit-popup" class="fixed inset-0 z- items-center justify-center bg-vidro-dark/80 backdrop-blur-sm p-4">
+        <div class="bg-white max-w-lg w-full rounded-3xl p-10 text-center relative shadow-2xl border border-gray-100">
+            <button onclick="closePopup()" class="absolute top-6 right-6 text-gray-400 hover:text-vidro-dark text-xl"><i class="fas fa-times"></i></button>
+            <div class="w-24 h-24 bg-blue-50 text-vidro-blue rounded-full flex items-center justify-center mx-auto mb-8 border border-blue-100">
+                <i class="fas fa-gift text-4xl"></i>
+            </div>
+            <h3 class="text-3xl font-extrabold mb-3 tracking-tight text-gray-950">Não perca essa oportunidade!</h3>
+            <p class="text-gray-600 text-lg mb-8 leading-relaxed">Cadastre seu e-mail agora e receba um **cupom de 5% de desconto** exclusivo para seu primeiro projeto com a VidroSP.</p>
+            <input type="email" placeholder="Seu melhor e-mail" class="w-full px-5 py-4 rounded-xl border border-gray-200 mb-5 focus:ring-2 focus:ring-blue-100 outline-none text-base border-vidro-blue/30">
+            <button class="w-full bg-vidro-blue text-white py-4 rounded-xl font-bold text-xl hover:bg-blue-700 transition shadow-lg transform hover:scale-105">Quero meu desconto!</button>
+        </div>
+    </div>
+
+    <script>
+        // Lógica do Popup de Saída
+        let popupShown = false;
+        document.addEventListener("mouseleave", function(e) {
+            if (e.clientY < 0 && !popupShown) {
+                document.getElementById('exit-popup').style.display = 'flex';
+                popupShown = true;
+            }
+        });
+
+        function closePopup() {
+            document.getElementById('exit-popup').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
